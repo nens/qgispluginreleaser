@@ -45,8 +45,11 @@ def create_zipfile(context):
     if not metadata_file:
         return
     # Create a zipfile.
-    subprocess.call(["make", "zip"])
-    for zipfile in glob.glob("*.zip"):
+    subprocess.check_call(["make", "zip"])
+    archives = glob.glob("*.zip")
+    if not archives:
+        raise FileNotFoundError("make zip did not produce a .zip file in the checkout")
+    for zipfile in archives:
         first_part = zipfile.split(".")[0]
         new_name = "{}.{}.zip".format(first_part, context["version"])
         target = os.path.join(context["workingdir"], new_name)
