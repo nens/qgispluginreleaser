@@ -5,7 +5,7 @@ Changelog of qgispluginreleaser
 2.1 (unreleased)
 ----------------
 
-- Nothing changed yet.
+- Document the make zip target and stop if the build fails or produces no ZIP.
 
 
 2.0.2 (2025-06-18)
